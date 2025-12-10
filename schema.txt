@@ -1,0 +1,617 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Configuration",
+  "type": "object",
+  "properties": {
+    "mongo_db": {
+      "type": "boolean",
+      "default": true
+    },
+    "oos_settings": {
+      "type": "object",
+      "properties": {
+        "oos_v2": {
+          "type": "boolean",
+          "default": false
+        }
+      },
+      "required": [
+        "oos_v2"
+      ]
+    },
+    "Placement": {
+      "type": "object",
+      "properties": {
+        "Username": {
+          "type": "string",
+          "default": ""
+        },
+        "Password": {
+          "type": "string",
+          "default": ""
+        },
+        "PasswordSet": {
+          "type": "boolean",
+          "default": false
+        },
+        "URL": {
+          "type": "string",
+          "format": "uri",
+          "default": "https://staging.thompson.com/order-placement/"
+        },
+        "Version": {
+          "type": "integer",
+          "default": 3
+        },
+        "Method": {
+          "type": "string",
+          "enum": [
+            "http_post_xml"
+          ],
+          "default": "http_post_xml"
+        },
+        "Hour": {
+          "type": "object",
+          "description": "Dynamic hour map",
+          "additionalProperties": {
+            "type": "boolean",
+            "default": true
+          },
+          "default": {
+            "*": true
+          }
+        }
+      },
+      "required": [
+        "Username",
+        "Password",
+        "URL",
+        "Version",
+        "Method",
+        "PasswordSet",
+        "Hour"
+      ]
+    },
+    "Subscription_Fields": {
+      "type": "object",
+      "properties": {
+        "payment": {
+          "type": "object",
+          "properties": {
+            "root": {
+              "type": "string",
+              "enum": [
+                "OPT",
+                "REQ"
+              ],
+              "default": "OPT"
+            },
+            "children": {
+              "type": "object",
+              "properties": {
+                "token_id": {
+                  "type": "string",
+                  "enum": [
+                    "OPT",
+                    "REQ"
+                  ],
+                  "default": "REQ"
+                },
+                "cc_holder": {
+                  "type": "string",
+                  "enum": [
+                    "OPT",
+                    "REQ"
+                  ],
+                  "default": "OPT"
+                },
+                "cc_number": {
+                  "type": "string",
+                  "enum": [
+                    "OPT",
+                    "REQ"
+                  ],
+                  "default": "OPT"
+                },
+                "cc_type": {
+                  "type": "string",
+                  "enum": [
+                    "OPT",
+                    "REQ"
+                  ],
+                  "default": "OPT"
+                },
+                "cc_exp_date": {
+                  "type": "string",
+                  "enum": [
+                    "OPT",
+                    "REQ"
+                  ],
+                  "default": "OPT"
+                },
+                "label": {
+                  "type": "string",
+                  "enum": [
+                    "OPT",
+                    "REQ"
+                  ],
+                  "default": "OPT"
+                }
+              }
+            }
+          }
+        },
+        "billing_address": {
+          "type": "object",
+          "properties": {
+            "root": {
+              "type": "string",
+              "enum": [
+                "OPT",
+                "REQ"
+              ],
+              "default": "REQ"
+            },
+            "children": {
+              "type": "object",
+              "properties": {
+                "first_name": {
+                  "type": "string",
+                  "enum": [
+                    "OPT",
+                    "REQ"
+                  ],
+                  "default": "REQ"
+                },
+                "last_name": {
+                  "type": "string",
+                  "enum": [
+                    "OPT",
+                    "REQ"
+                  ],
+                  "default": "REQ"
+                },
+                "address": {
+                  "type": "string",
+                  "enum": [
+                    "OPT",
+                    "REQ"
+                  ],
+                  "default": "REQ"
+                },
+                "city": {
+                  "type": "string",
+                  "enum": [
+                    "OPT",
+                    "REQ"
+                  ],
+                  "default": "REQ"
+                },
+                "state_province_code": {
+                  "type": "string",
+                  "enum": [
+                    "OPT",
+                    "REQ"
+                  ],
+                  "default": "REQ"
+                },
+                "zip_postal_code": {
+                  "type": "string",
+                  "enum": [
+                    "OPT",
+                    "REQ"
+                  ],
+                  "default": "REQ"
+                },
+                "country_code": {
+                  "type": "string",
+                  "enum": [
+                    "OPT",
+                    "REQ"
+                  ],
+                  "default": "REQ"
+                },
+                "phone": {
+                  "type": "string",
+                  "enum": [
+                    "OPT",
+                    "REQ"
+                  ],
+                  "default": "REQ"
+                }
+              }
+            }
+          }
+        },
+        "user": {
+          "type": "object",
+          "properties": {
+            "root": {
+              "type": "string",
+              "enum": [
+                "OPT",
+                "REQ"
+              ],
+              "default": "REQ"
+            },
+            "children": {
+              "type": "object",
+              "properties": {
+                "first_name": {
+                  "type": "string",
+                  "enum": [
+                    "OPT",
+                    "REQ"
+                  ],
+                  "default": "REQ"
+                },
+                "last_name": {
+                  "type": "string",
+                  "enum": [
+                    "OPT",
+                    "REQ"
+                  ],
+                  "default": "REQ"
+                },
+                "user_id": {
+                  "type": "string",
+                  "enum": [
+                    "OPT",
+                    "REQ"
+                  ],
+                  "default": "REQ"
+                },
+                "email": {
+                  "type": "string",
+                  "enum": [
+                    "OPT",
+                    "REQ"
+                  ],
+                  "default": "REQ"
+                }
+              }
+            }
+          }
+        },
+        "shipping_address": {
+          "type": "object",
+          "properties": {
+            "root": {
+              "type": "string",
+              "enum": [
+                "OPT",
+                "REQ"
+              ],
+              "default": "REQ"
+            },
+            "children": {
+              "type": "object",
+              "properties": {
+                "first_name": {
+                  "type": "string",
+                  "enum": [
+                    "OPT",
+                    "REQ"
+                  ],
+                  "default": "REQ"
+                },
+                "last_name": {
+                  "type": "string",
+                  "enum": [
+                    "OPT",
+                    "REQ"
+                  ],
+                  "default": "REQ"
+                },
+                "address": {
+                  "type": "string",
+                  "enum": [
+                    "OPT",
+                    "REQ"
+                  ],
+                  "default": "REQ"
+                },
+                "city": {
+                  "type": "string",
+                  "enum": [
+                    "OPT",
+                    "REQ"
+                  ],
+                  "default": "REQ"
+                },
+                "state_province_code": {
+                  "type": "string",
+                  "enum": [
+                    "OPT",
+                    "REQ"
+                  ],
+                  "default": "REQ"
+                },
+                "zip_postal_code": {
+                  "type": "string",
+                  "enum": [
+                    "OPT",
+                    "REQ"
+                  ],
+                  "default": "REQ"
+                },
+                "country_code": {
+                  "type": "string",
+                  "enum": [
+                    "OPT",
+                    "REQ"
+                  ],
+                  "default": "REQ"
+                },
+                "phone": {
+                  "type": "string",
+                  "enum": [
+                    "OPT",
+                    "REQ"
+                  ],
+                  "default": "REQ"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "ESP": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "default": "sendgrid"
+        },
+        "new_query_ff": {
+          "type": "boolean",
+          "default": true
+        }
+      }
+    },
+    "Non_Scm": {
+      "type": "boolean",
+      "default": false
+    },
+    "Crypto": {
+      "type": "string",
+      "default": "aes"
+    },
+    "auth": {
+      "type": "object",
+      "properties": {
+        "core": {
+          "type": "string",
+          "default": "hmac"
+        },
+        "msi": {
+          "type": "string",
+          "default": "hmac"
+        }
+      }
+    },
+    "Enabled_Email_Types": {
+      "type": "array",
+      "items": {
+        "type": "integer"
+      },
+      "default": [
+        3,
+        4,
+        5,
+        6,
+        9,
+        30,
+        31,
+        32,
+        33,
+        44,
+        57,
+        86,
+        92,
+        99
+      ]
+    },
+    "PlacementSchedule": {
+      "type": "object",
+      "properties": {
+        "Retries": {
+          "type": "string",
+          "default": "0-23"
+        },
+        "Standard": {
+          "type": "string",
+          "default": "0-23"
+        },
+        "ConnectionErrors": {
+          "type": "string",
+          "default": "0-23"
+        },
+        "GenericErrors": {
+          "type": "string",
+          "default": "0-23"
+        }
+      }
+    },
+    "BestPriceGuaranteed": {
+      "type": "object",
+      "properties": {
+        "lookbackDays": {
+          "type": "integer",
+          "default": 10
+        },
+        "enabled": {
+          "type": "boolean",
+          "default": true
+        }
+      }
+    },
+    "Default_User_Permissions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "default": [
+        "Account Manager Admin",
+        "Anticipate AI",
+        "CSA",
+        "csa.payment.change",
+        "csa.payment.delete",
+        "csa.payment.edit",
+        "csa.payment.use_for_all",
+        "csa.subscriber.create",
+        "csa.subscription.create",
+        "Dashboard",
+        "Email Tools",
+        "Exports",
+        "HmacTool",
+        "Incentives",
+        "Product Tools",
+        "Program Configs",
+        "Settings",
+        "Tools"
+      ]
+    },
+    "sftp_credentials": {
+      "type": "object",
+      "properties": {
+        "username": {
+          "type": "string",
+          "default": "thompson"
+        },
+        "password": {
+          "type": "string",
+          "default": "xxxxxxxxxxx"
+        }
+      }
+    },
+    "Feeds": {
+      "type": "object",
+      "properties": {
+        "username": {
+          "type": "string",
+          "default": "ordergroove"
+        },
+        "manual_product_configuration_fields": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [
+            "autoship_enabled",
+            "discontinued"
+          ]
+        },
+        "remote_server": {
+          "type": "string",
+          "default": "og-stg-feed01"
+        },
+        "remote_path": {
+          "type": "string",
+          "default": "/sftp/thompson/incoming/"
+        }
+      }
+    },
+    "async_subscription_creation": {
+      "type": "boolean",
+      "default": false
+    },
+    "Purchase_POST": {
+      "type": "object",
+      "properties": {
+        "enabled": {
+          "type": "boolean",
+          "default": true
+        }
+      }
+    },
+    "frontend_log_enabled": {
+      "type": "boolean",
+      "default": true
+    },
+    "py3": {
+      "type": "object",
+      "properties": {
+        "op-web": {
+          "type": "boolean",
+          "default": true
+        },
+        "order-reminders": {
+          "type": "boolean",
+          "default": true
+        },
+        "emails": {
+          "type": "boolean",
+          "default": true
+        }
+      }
+    },
+    "retry": {
+      "type": "object",
+      "properties": {
+        "140": {
+          "type": "object",
+          "properties": {
+            "max_retries": {
+              "type": "integer",
+              "default": 5
+            },
+            "days_ahead_to_retry": {
+              "type": "integer",
+              "default": 3
+            }
+          }
+        },
+        "last_retry_day_of_week": {
+          "type": "string",
+          "default": "Saturday"
+        }
+      }
+    },
+    "one_click_token_seed": {
+      "type": "string",
+      "default": "8ee078ac55dc652812ad894761"
+    },
+    "track-order-reminders": {
+      "type": "boolean",
+      "default": true
+    },
+    "order_calculator": {
+      "type": "object",
+      "properties": {
+        "shipping": {
+          "type": "object",
+          "properties": {
+            "calculation_method": {
+              "type": "string",
+              "default": "shipping_based_on_country_and_state"
+            },
+            "price_map": {
+              "type": "object",
+              "properties": {
+                "default": {
+                  "type": "string",
+                  "default": "8.99"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "shopify_shipping_enabled": {
+      "type": "boolean",
+      "default": false
+    },
+    "order_merging": {
+      "type": "object",
+      "properties": {
+        "default_window": {
+          "type": "integer",
+          "default": 5
+        }
+      }
+    }
+  }
+}
