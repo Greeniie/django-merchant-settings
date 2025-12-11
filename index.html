@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Django merchant settings</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Bootstrap CSS for bootstrap3 theme -->
+    <link
+      rel="stylesheet"
+      href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css"
+    />
+    <!-- JSON Editor CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/json-editor@latest/dist/jsoneditor.min.js"></script>
+    <style>
+      body {
+        font-family: sans-serif;
+        margin: 0;
+        padding: 0;
+        background: #f5f5f5;
+      }
+      header {
+        background: #000;
+        color: white;
+        padding: 1rem;
+      }
+      header h1 {
+        margin: 0;
+        font-size: 1.2rem;
+      }
+      .container {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        padding: 10px;
+      }
+      .panel {
+        background: white;
+        padding: 10px;
+        border-radius: 6px;
+        box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+        display: flex;
+        flex-direction: column;
+      }
+      textarea {
+        width: 100%;
+        height: 300px;
+        font-family: monospace;
+        font-size: 14px;
+        margin-top: 5px;
+        resize: vertical;
+      }
+      #editor_holder {
+        height: 400px;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+        background: white;
+        padding: 10px;
+        overflow: auto;
+      }
+      button {
+        margin-top: 8px;
+        padding: 6px 10px;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+        background: #0b5cff;
+        color: white;
+        font-weight: 600;
+      }
+      button.secondary {
+        background: #6b7280;
+      }
+      @media (max-width: 900px) {
+        .container {
+          grid-template-columns: 1fr;
+        }
+        textarea {
+          height: 200px;
+        }
+        #editor_holder {
+          height: 300px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Django Merchant Settings</h1>
+    </header>
+
+    <div class="container">
+      <div class="panel" style="grid-column: 1 / -1">
+        <h2>Editor</h2>
+        <div id="editor_holder"></div>
+      </div>
+      <div class="panel">
+        <h2>Schema (from schema.txt)</h2>
+        <textarea id="schemaTextarea" spellcheck="false"></textarea>
+        <button id="loadSchemaBtn">Load Schema & Generate Form Data</button>
+      </div>
+
+      <div class="panel">
+        <h2>Generated Form Data</h2>
+        <textarea id="dataTextarea" spellcheck="false"></textarea>
+        <button id="exportBtn" class="secondary">
+          Export from Editor → Form Data
+        </button>
+      </div>
+    </div>
+
+    <script>
+      let editor = null;
+
+      function tryParseJSON(text) {
+        try {
+          return { ok: true, value: JSON.parse(text) };
+        } catch (err) {
+          return { ok: false, error: err.message };
+        }
+      }
+
+      function generateDefaults(schema) {
+        if (!schema) return undefined;
+        if (schema.default !== undefined) return schema.default;
+        if (schema.type === "object" && schema.properties) {
+          const obj = {};
+          for (const key in schema.properties) {
+            obj[key] = generateDefaults(schema.properties[key]);
+          }
+          return obj;
+        }
+        if (schema.type === "array") return [];
+        return null;
+      }
+
+      function createEditor(schemaObj) {
+        const holder = document.getElementById("editor_holder");
+        holder.innerHTML = "";
+
+        let startVal = {};
+        try {
+          startVal = generateDefaults(schemaObj);
+          document.getElementById("dataTextarea").value = JSON.stringify(
+            startVal,
+            null,
+            2
+          );
+        } catch (e) {
+          console.warn("Failed generating defaults:", e);
+        }
+
+        try {
+          editor = new JSONEditor(holder, {
+            schema: schemaObj,
+            startval: startVal,
+            theme: "bootstrap3",
+            disable_edit_json: true,
+            show_errors: "change",
+          });
+        } catch (err) {
+          holder.innerHTML =
+            '<div style="color:red">Failed to create editor: ' +
+            err.message +
+            "</div>";
+          console.error(err);
+          editor = null;
+        }
+      }
+
+      // Load schema from schema.txt automatically
+      async function loadSchemaFromFile() {
+        try {
+          const response = await fetch("schema.txt");
+          if (!response.ok) throw new Error("Failed to load schema.txt");
+          const text = await response.text();
+          document.getElementById("schemaTextarea").value = text;
+          const ps = tryParseJSON(text);
+          if (ps.ok) createEditor(ps.value);
+        } catch (err) {
+          alert("Error loading schema.txt: " + err.message);
+        }
+      }
+
+      document.getElementById("loadSchemaBtn").addEventListener("click", () => {
+        const schemaTxt = document.getElementById("schemaTextarea").value;
+        const ps = tryParseJSON(schemaTxt);
+        if (!ps.ok) return alert("Schema JSON parse error: " + ps.error);
+        createEditor(ps.value);
+      });
+
+      document.getElementById("exportBtn").addEventListener("click", () => {
+        if (!editor) return alert("Editor not initialized");
+        try {
+          const val = editor.getValue();
+          document.getElementById("dataTextarea").value = JSON.stringify(
+            val,
+            null,
+            2
+          );
+        } catch (e) {
+          alert("Failed to get editor value: " + e.message);
+        }
+      });
+
+      window.addEventListener("load", loadSchemaFromFile);
+    </script>
+  </body>
+</html>
